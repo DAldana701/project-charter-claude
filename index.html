@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Hunting - IS/IT/Cybersecurity Internship/Part-Time - Project Charter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #1a1a1a;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"><animate attributeName="r" values="1;2;1" dur="3s" repeatCount="indefinite"/></circle><circle cx="75" cy="75" r="1.5" fill="rgba(255,255,255,0.08)"><animate attributeName="r" values="1.5;3;1.5" dur="4s" repeatCount="indefinite"/></circle><circle cx="50" cy="10" r="0.8" fill="rgba(255,255,255,0.12)"><animate attributeName="r" values="0.8;1.6;0.8" dur="2.5s" repeatCount="indefinite"/></circle></svg>') repeat;
+            animation: float 20s infinite linear;
+            z-index: -1;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh); }
+            100% { transform: translateY(-100vh); }
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><radialGradient id="a" cx=".66" cy=".87" r=".5"><stop offset="0" stop-color="%23009dff"/><stop offset=".5" stop-color="%23009dff" stop-opacity=".5"/><stop offset="1" stop-color="%23009dff" stop-opacity="0"/></radialGradient></defs><circle transform="translate(10,5)" r="25" fill="url(%23a)" opacity=".6"/></svg>') repeat;
+            opacity: 0.1;
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.2; }
+        }
+        
+        .header::after {
+            content: '🎯💼📊';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .header h1 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 700;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(45deg, #fff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        body.dark-mode .header h1 {
+            background: linear-gradient(45deg, #e2e8f0, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        
+        .nav-item {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .student-info {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .student-info h3 {
+            color: #1a365d;
+            margin-bottom: 24px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .info-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+        
+        .info-item:hover::before {
+            opacity: 1;
+            transform: rotate(45deg) translate(50%, 50%);
+        }
+        
+        .info-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 14px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .info-value {
+            color: #1a202c;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .section {
+            margin-bottom: 32px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+        
+        .section:hover {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+            transition: left 0.8s ease;
+        }
+        
+        .section:hover::before {
+            left: 100%;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #f8fafc, #edf2f7);
+            padding: 24px 32px;
+            border-bottom: 1px solid #e2e8f0;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .section-header:hover {
+            background: linear-gradient(135deg, #edf2f7, #e2e8f0);
+        }
+        
+        .section-title {
+            margin: 0;
+            color: #2d3748;
+            font-size: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .collapse-icon {
+            margin-left: auto;
+            transition: transform 0.3s ease;
+            font-size: 18px;
+        }
+        
+        .section.collapsed .collapse-icon {
+            transform: rotate(-90deg);
+        }
+        
+        .section-content {
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+        
+        .section.collapsed .section-content {
+            display: none;
+        }
+        
+        .instructions {
+            background: linear-gradient(135deg, #ebf8ff, #bee3f8);
+            border-left: 4px solid #3182ce;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: #2c5282;
+        }
+        
+        .instructions strong {
+            display: block;
+            margin-bottom: 12px;
+            color: #2a4365;
+        }
+        
+        .placeholder {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border: 2px dashed #0ea5e9;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 16px 0;
+            color: #0c4a6e;
+        }
+        
+        .placeholder h3 {
+            color: #075985;
+            margin-bottom: 16px;
+        }
+        
+        .completed-work {
+            background: linear-gradient(135deg, #f0fff4, #c6f6d5);
+            border: 2px solid #38a169;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+        
+        .completed-header {
+            color: #22543d;
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        
+        .scope-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+        
+        .scope-card {
+            background: linear-gradient(135deg, #fafafa, #f5f5f5);
+            border-radius: 12px;
+            padding: 24px;
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .scope-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .scope-card.in-scope {
+            border-left-color: #38a169;
+            background: linear-gradient(135deg, #f0fff4, #e6fffa);
+        }
+        
+        .scope-card.roadmap {
+            border-left-color: #3182ce;
+            background: linear-gradient(135deg, #ebf8ff, #e6fffa);
+        }
+        
+        .scope-card.out-scope {
+            border-left-color: #e53e3e;
+            background: linear-gradient(135deg, #fff5f5, #fed7e2);
+        }
+        
+        .scope-card h4 {
+            margin-top: 0;
+            margin-bottom: 16px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .stakeholder-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .stakeholder-table th {
+            background: linear-gradient(135deg, #2d3748, #4a5568);
+            color: white;
+            padding: 16px 12px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .stakeholder-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+            background: white;
+        }
+        
+        .stakeholder-table tr:hover td {
+            background: #f7fafc;
+        }
+        
+        .deliverable-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 16px;
+        }
+        
+        .deliverable-card {
+            background: linear-gradient(135deg, #fafafa, #f5f5f5);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #4299e1;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .deliverable-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .deliverable-card h4 {
+            margin: 0 0 12px 0;
+            font-size: 16px;
+            color: #2d3748;
+            font-weight: 600;
+        }
+        
+        .deliverable-meta {
+            font-size: 12px;
+            color: #4a5568;
+            margin: 8px 0 12px 0;
+            font-weight: 500;
+        }
+        
+        .budget-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .budget-table th {
+            background: linear-gradient(135deg, #2d3748, #4a5568);
+            color: white;
+            padding: 14px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .budget-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+            background: white;
+        }
+        
+        .budget-table tr:hover td {
+            background: #f7fafc;
+        }
+        
+        .budget-note {
+            background: linear-gradient(135deg, #fffbf0, #fef5e7);
+            border: 1px solid #ed8936;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #744210;
+        }
+        
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-top: 16px;
+        }
+        
+        .screenshot-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .screenshot-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .screenshot-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .caption {
+            font-size: 12px;
+            color: #4a5568;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        .diagram {
+            text-align: center;
+            margin: 24px 0;
+        }
+        
+        .diagram img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .power-interest-grid {
+            margin: 24px 0;
+        }
+        
+        .grid-placeholder div {
+            margin-bottom: 0 !important;
+        }
+        
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .scroll-to-top:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Dark mode styles */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            color: #e2e8f0;
+        }
+        
+        body.dark-mode .container {
+            background: rgba(26, 32, 44, 0.95);
+        }
+        
+        body.dark-mode .student-info {
+            background: linear-gradient(135deg, #2d3748, #4a5568);
+            border: 1px solid #4a5568;
+        }
+        
+        body.dark-mode .student-info h3 {
+            color: #e2e8f0;
+        }
+        
+        body.dark-mode .info-item {
+            background: #374151;
+            color: #e2e8f0;
+        }
+        
+        body.dark-mode .info-label {
+            color: #9ca3af;
+        }
+        
+        body.dark-mode .info-value {
+            color: #f3f4f6;
+        }
+        
+        body.dark-mode .section {
+            background: #374151;
+            border: 1px solid #4a5568;
+        }
+        
+        body.dark-mode .section-header {
+            background: linear-gradient(135deg, #4a5568, #6b7280);
+        }
+        
+        body.dark-mode .section-title {
+            color: #f3f4f6;
+        }
+        
+        body.dark-mode .section-content {
+            background: #374151;
+        }
+        
+        body.dark-mode .section-content h4 {
+            color: #7dd3fc;
+        }
+        
+        body.dark-mode .section-content strong {
+            color: #f8fafc;
+        }
+        
+        body.dark-mode .section-content p {
+            color: #cbd5e1;
+        }
+        
+        body.dark-mode .section-content li {
+            color: #e2e8f0;
+        }
+        
+        body.dark-mode .instructions {
+            background: linear-gradient(135deg, #1e3a8a, #3730a3);
+            color: #c7d2fe;
+            border-left-color: #6366f1;
+        }
+        
+        body.dark-mode .instructions strong {
+            color: #c7d2fe;
+        }
+        
+        body.dark-mode .placeholder {
+            background: linear-gradient(135deg, #0c4a6e, #075985);
+            border-color: #38bdf8;
+            color: #bae6fd;
+        }
+        
+        body.dark-mode .placeholder h3 {
+            color: #bae6fd;
+        }
+        
+        body.dark-mode .completed-work {
+            background: linear-gradient(135deg, #14532d, #166534);
+            border-color: #22c55e;
+        }
+        
+        body.dark-mode .completed-header {
+            color: #86efac;
+        }
+        
+        body.dark-mode .scope-card {
+            background: linear-gradient(135deg, #374151, #4b5563);
+        }
+        
+        body.dark-mode .scope-card.in-scope {
+            background: linear-gradient(135deg, #14532d, #166534);
+        }
+        
+        body.dark-mode .scope-card.roadmap {
+            background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+        }
+        
+        body.dark-mode .scope-card.out-scope {
+            background: linear-gradient(135deg, #7f1d1d, #991b1b);
+        }
+        
+        body.dark-mode .stakeholder-table th {
+            background: linear-gradient(135deg, #1f2937, #374151);
+        }
+        
+        body.dark-mode .stakeholder-table td {
+            background: #374151;
+            border-bottom-color: #4a5568;
+            color: #e2e8f0;
+        }
+        
+        body.dark-mode .stakeholder-table tr:hover td {
+            background: #4b5563;
+        }
+        
+        body.dark-mode .deliverable-card {
+            background: linear-gradient(135deg, #374151, #4b5563);
+        }
+        
+        body.dark-mode .deliverable-card h4 {
+            color: #7dd3fc;
+        }
+        
+        body.dark-mode .deliverable-card strong {
+            color: #f8fafc;
+        }
+        
+        body.dark-mode .deliverable-card li {
+            color: #e2e8f0;
+        }
+        
+        body.dark-mode .deliverable-meta {
+            color: #9ca3af;
+        }
+        
+        body.dark-mode .budget-table th {
+            background: linear-gradient(135deg, #1f2937, #374151);
+        }
+        
+        body.dark-mode .budget-table td {
+            background: #374151;
+            border-bottom-color: #4a5568;
+            color: #e2e8f0;
+        }
+        
+        body.dark-mode .budget-table tr:hover td {
+            background: #4b5563;
+        }
+        
+        body.dark-mode .budget-note {
+            background: linear-gradient(135deg, #451a03, #78350f);
+            border-color: #f59e0b;
+            color: #fbbf24;
+        }
+        
+        body.dark-mode .screenshot-card {
+            background: #374151;
+            border-color: #4a5568;
+        }
+        
+        body.dark-mode .caption {
+            color: #9ca3af;
+        }
+        
+        body.dark-mode .nav {
+            background: rgba(26, 32, 44, 0.8);
+            border-bottom-color: rgba(74, 85, 104, 0.3);
+        }
+        
+        body.dark-mode .nav-item {
+            background: rgba(74, 85, 104, 0.3);
+            border-color: rgba(156, 163, 175, 0.2);
+            color: #e2e8f0;
+        }
+        
+        body.dark-mode .nav-item:hover {
+            background: rgba(107, 114, 128, 0.4);
+        }
+        
+        body.dark-mode .completion-tracker {
+            background: rgba(26, 32, 44, 0.9);
+        }
+        
+        body.dark-mode .tracker-item {
+            background: #4a5568;
+        }
+        
+        body.dark-mode .tracker-item::after {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+        }
+        
+        /* Fix power-interest grid text in dark mode */
+        body.dark-mode .power-interest-grid strong,
+        body.dark-mode .power-interest-grid ul,
+        body.dark-mode .power-interest-grid li {
+            color: #000000 !important;
+        }
+        
+        /* Fix success metrics text in dark mode */
+        body.dark-mode .placeholder h4,
+        body.dark-mode .placeholder ul,
+        body.dark-mode .placeholder li {
+            color: #000000 !important;
+        }
+        
+        /* Dark mode toggle button */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1001;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .theme-toggle:hover {
+            transform: rotate(180deg) scale(1.1);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        body.dark-mode .theme-toggle {
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+        }
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+        }
+        
+        /* Typewriter effect for project title */
+        .typewriter {
+            overflow: hidden;
+            border-right: 0.15em solid orange;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: 0.1em;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: orange; }
+        }
+        
+        /* Floating action buttons */
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .fab {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 20px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .fab-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        .fab-secondary {
+            background: linear-gradient(135deg, #38a169, #4299e1);
+            font-size: 16px;
+        }
+        
+        .fab:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Completion tracker */
+        .completion-tracker {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 16px 8px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            display: none;
+        }
+        
+        .tracker-item {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            margin: 8px 0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .tracker-item.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transform: scale(1.3);
+        }
+        
+        .tracker-item::after {
+            content: attr(data-section);
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .tracker-item:hover::after {
+            opacity: 1;
+        }
+            .content {
+                padding: 24px;
+            }
+            
+            .nav {
+                padding: 16px 24px;
+            }
+            
+            .nav-list {
+                gap: 4px;
+            }
+            
+            .nav-item {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+            
+            .section-header {
+                padding: 20px 24px;
+            }
+            
+            .section-content {
+                padding: 24px;
+            }
+            
+            .info-grid,
+            .scope-grid,
+            .deliverable-grid,
+            .tool-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .student-info {
+                padding: 24px;
+            }
+            
+            .header {
+                padding: 40px 24px;
+            }
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Loading animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        .section:nth-child(even) {
+            animation-delay: 0.1s;
+        }
+        
+        .section:nth-child(odd) {
+            animation-delay: 0.2s;
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+        <span id="themeIcon">🌙</span>
+    </button>
+    
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <div class="completion-tracker" id="completionTracker">
+        <div class="tracker-item" data-section="Info"></div>
+        <div class="tracker-item" data-section="Title"></div>
+        <div class="tracker-item" data-section="Vision"></div>
+        <div class="tracker-item" data-section="Business"></div>
+        <div class="tracker-item" data-section="Scope"></div>
+        <div class="tracker-item" data-section="Stakeholders"></div>
+        <div class="tracker-item" data-section="Deliverables"></div>
+        <div class="tracker-item" data-section="Budget"></div>
+        <div class="tracker-item" data-section="Methodology"></div>
+        <div class="tracker-item" data-section="Tools"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="typewriter">Job Hunting - IS/IT/Cybersecurity Internship/Part-Time</h1>
+            <p>Project Charter - Managing IT Projects Course</p>
+        </div>
+        
+        <div class="nav">
+            <div class="nav-list">
+                <a href="#section1" class="nav-item">📋 Project Title</a>
+                <a href="#section2" class="nav-item">🎯 Vision & Mission</a>
+                <a href="#section3" class="nav-item">💼 Business Case</a>
+                <a href="#section4" class="nav-item">🔍 Scope</a>
+                <a href="#section5" class="nav-item">👥 Stakeholders</a>
+                <a href="#section6" class="nav-item">📦 Deliverables</a>
+                <a href="#section7" class="nav-item">💲 Budget</a>
+                <a href="#section8" class="nav-item">🛠️ Methodology</a>
+                <a href="#section9" class="nav-item">🧰 Tools</a>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Student Information -->
+            <div class="student-info">
+                <h3>Student Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Student Name</div>
+                        <div class="info-value">Daniel Aldana</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Course</div>
+                        <div class="info-value">Managing IT Projects</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Semester</div>
+                        <div class="info-value">Fall 2025</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 1: Project Title & Description -->
+            <div class="section" id="section1">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">📋 1. Project Title & Description</h2>
+                    <div class="collapse-icon">▼</div>
+                </div>
+                <div class="section-content">
+                    <div class="instructions">
+                        <strong>Instructions:</strong>
+                        Replace the placeholder below with your specific project information. Include a clear project name and 2-3 sentences describing what you will deliver.
+                    </div>
+                    
+                    <div class="placeholder">
+                        <h3>Project Title: Job Hunting - IS/IT/Cybersecurity Internship/Part-Time</h3>
+                        <p>This semester-long project will focus on job hunting to prepare and apply to internships/part-time opportunities in relation to my studies. This will involve me conducting a self-assessment of all my academic achievements, creating and tailoring application documents based on job requirements, communicating with professors and peers to increase confidence in applying to positions, and getting feedback on resumes and cover letters from stakeholders (professors, counselors, peers, etc.). This project will implement the cybersecurity knowledge I've learned thus far and bring me closer to my mission of finding working opportunities.</p>
+                        
+                        <!-- Add success metrics -->
+                        <div style="background: linear-gradient(135deg, #e6fffa, #b2f5ea); border-left: 4px solid #38b2ac; padding: 16px; margin-top: 16px; border-radius: 8px;">
+                            <h4 style="color: #234e52; margin-top: 0;">📈 Success Metrics:</h4>
+                            <ul style="color: #285e61;">
+                                <li>Apply to 5-10 positions by semester end</li>
+                                <li>Achieve 80% stakeholder approval on resume drafts</li>
+                                <li>Expand LinkedIn network by 5+ professional connections</li>
+                                <li>Complete ISC2 CC study plan with 85% practice exam scores</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Vision, Mission & Strategy Alignment -->
+            <div class="section" id="section2">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">🎯 2. Vision, Mission & Strategy Alignment</h2>
+                    <div class="collapse-icon">▼</div>
+                </div>
+                <div class="section-content">
+                    <div class="instructions">
+                        <strong>Instructions:</strong>
+                        Explain how this project aligns with your personal mission, vision, and strategic goals. Reference your previous mission/vision/strategy work.
+                    </div>
+                    
+                    <h4>Personal Mission Connection:</h4>
+                    <ul>
+                        <li>Support my mission of graduating and finding meaningful work opportunities in the CIS field</li>
+                        <li>Work productively toward pursuing opportunities that interest me</li>
+                        <li>Learn and grow from new experiences through application preparation and stakeholder feedback</li>
+                    </ul>
+
+                    <h4>Vision Alignment:</h4>
+                    <ul>
+                        <li>Help secure an internship or part-time role in the CIS field</li>
+                        <li>Move toward financial stability through employment opportunities</li>
+                        <li>Provide valuable real-world experience to complement academic learning</li>
+                    </ul>
+
+                    <h4>Strategic Goal Support:</h4>
+                    <ul>
+                        <li>Expand my network by engaging with stakeholders and establishing reliable connections</li>
+                        <li>Motivate self-learning through study plans and cybersecurity concept review</li>
+                        <li>Ensure knowledge meets manager and job requirements</li>
+                        <li>Position myself to confidently pursue certifications in the future</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 3: Business Case -->
+            <div class="section" id="section3">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">💼 3. Business Case & Justification</h2>
+                    <div class="collapse-icon">▼</div>
+                </div>
+                <div class="section-content">
+                    <div class="instructions">
+                        <strong>Instructions:</strong>
+                        Describe how this project will add value to you either professionally or personally. What benefits will you gain?
+                    </div>
+                    
+                    <h4>Professional Value:</h4>
+                    <ul>
+                        <li>Learn new skills and strengthen existing ones throughout project execution</li>
+                        <li>Build valuable connections and expand professional network through stakeholder engagement</li>
+                        <li>Demonstrate commitment and genuine interest through tailored application documents</li>
+                        <li>Gain direct experience in job search processes and professional communication</li>
+                    </ul>
+
+                    <h4>Personal Value:</h4>
+                    <ul>
+                        <li>Build confidence by stepping out of comfort zone and expanding network</li>
+                        <li>Combat imposter syndrome through supportive environment and achievement recognition</li>
+                        <li>Increase self-worth by highlighting academic achievements and experiences</li>
+                        <li>Focus more clearly on personal journey by following mission and vision</li>
+                    </ul>
+
+                    <h4>Learning Outcomes:</h4>
+                    <ul>
+                        <li>Master creating and tailoring resumes, cover letters, and portfolios</li>
+                        <li>Strengthen technical skills through effective study plan development</li>
+                        <li>Learn to showcase experiences through networking events and digital platforms (LinkedIn, portfolio)</li>
+                        <li>Develop confident communication skills for professional and personal interactions</li>
+                        <li>Improve follow-up techniques, interest expression, and casual conversation abilities</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 4: High-Level Scope -->
+            <div class="section" id="section4">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">🔍 4. High-Level Scope</h2>
+                    <div class="collapse-icon">▼</div>
+                </div>
+                <div class="section-content">
+                    <div class="completed-work">
+                        <div class="completed-header">✅ Use Your Previous Scope Assignment</div>
+                        <p>Copy and paste your scope document content from your previous assignment into the placeholders below.</p>
+                    </div>
+                    
+                    <div class="scope-grid">
+                        <div class="scope-card in-scope">
+                            <h4>✅ In Scope for Semester Project</h4>
+                            <ul>
+                                <li>Conducting self-assessments of my academic skills, knowledge, and experiences</li>
+                                <li>Using resources offered by the CSULA Career Center for resume reviews, interview practice, and job search support</li>
+                                <li>Communicating with faculty, students, and professionals for guidance and feedback</li>
+                                <li>Tailoring resumes, cover letters, and other application documents to specific job postings</li>
+                                <li>Reviewing CIS course materials to highlight and evidence relevant knowledge and skills</li>
+                                <li>Researching companies and analyzing job requirements to understand business values and processes</li>
+                            </ul>
+                        </div>
+
+                        <div class="scope-card roadmap">
+                            <h4>🗺️ Roadmap Items (≤ 6 Months After Semester Ends)</h4>
+                            <ul>
+                                <li>Following up with professors and peers regarding ongoing career progress</li>
+                                <li>Attending networking events to expand professional connections</li>
+                                <li>Focusing on new semester courses and analyzing additional skills gained</li>
+                                <li>Conducting hands-on activities to strengthen cybersecurity concepts</li>
+                                <li>Preparing for the ISC2 CC Certification exam</li>
+                                <li>Developing a professional portfolio (e.g., GitHub projects, personal website)</li>
+                            </ul>
+                        </div>
+
+                        <div class="scope-card out-scope">
+                            <h4>❌ Out of Scope</h4>
+                            <ul>
+                                <li>Applying to mid-to-high level IS/IT/Cybersecurity Jobs
+                                    <ul><li>Long-term (vision statement)</li></ul>
+                                </li>
+                                <li>Taking the ISC2 CC Certification (or any certification)
+                                    <ul><li>Not feasible within the semester timeframe</li></ul>
+                                </li>
+                                <li>Conducting a High-Level Resume (2-page)
+                                    <ul><li>Too big and challenging to conduct at present</li></ul>
+                                </li>
+                                <li>Applying to out-of-state positions
+                                    <ul><li>Too big (even if it's an internship)</li></ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Stakeholder Register -->
+            <div class="section" id="section5">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">👥 5. Stakeholder Register</h2>
+                    <div class="collapse-icon">▼</div>
+                </div>
+                <div class="section-content">
+                    <div class="completed-work">
+                        <div class="completed-header">✅ Use Your Previous Stakeholder Assignment</div>
+                        <p>Copy and paste your stakeholder information from your previous assignment. Include both the table and your power-interest grid.</p>
+                    </div>
+                    
+                    <table class="stakeholder-table">
+                        <thead>
+                            <tr>
+                                <th>Stakeholder</th>
+                                <th>Category</th>
+                                <th>Role/Interest</th>
+                                <th>Power</th>
+                                <th>Interest</th>
+                                <th>Engagement Strategy</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Family</td>
+                                <td>Internal</td>
+                                <td>Provide support and motivation throughout the project timeline.</td>
+                                <td>Low</td>
+                                <td>High</td>
+                                <td>Keep Informed: Weekly progress conversations, feedback and monitoring, and a supportive environment (motivation).</td>
+                            </tr>
+                            <tr>
+                                <td>Friends</td>
+                                <td>Internal</td>
+                                <td>Provide support and share work experiences to set expectations for a working environment.</td>
+                                <td>Low</td>
+                                <td>Medium</td>
+                                <td>Keep Informed: Bi-weekly check-ins on progress, discuss work experiences and job expectations.</td>
+                            </tr>
+                            <tr>
+                                <td>Professors</td>
+                                <td>Internal</td>
+                                <td>Guide and provide feedback on application documents; support the project concept; share professional experiences (how they started, how they grew). Contacts: Daniel Razmjou (drazmjo2@calstatela.edu), Arun Aryal (aaryal@calstatela.edu).</td>
+                                <td>Medium</td>
+                                <td>High</td>
+                                <td>Manage Closely: Weekly-to-biweekly discussions on progress; feedback on resumes/cover letters; guidance on professional display (e.g., LinkedIn).</td>
+                            </tr>
+                            <tr>
+                                <td>Hiring Managers</td>
+                                <td>External</td>
+                                <td>Ensure I'm qualified, meet job requirements, and fit team needs.</td>
+                                <td>High</td>
+                                <td>High</td>
+                                <td>Manage Closely: Align to job requirements; tailor application materials; engage professionally and promptly.</td>
+                            </tr>
+                            <tr>
+                                <td>Classmates</td>
+                                <td>External</td>
+                                <td>Provide professional support and share insights from their work experiences.</td>
+                                <td>Low</td>
+                                <td>Medium</td>
+                                <td>Keep Informed: Weekly-to-biweekly progress conversations; advice for interview preparation and job readiness.</td>
+                            </tr>
+                            <tr>
+                                <td>Clubs (e.g., CARP)</td>
+                                <td>External</td>
+                                <td>Support the project and provide insight into working environments (may not be CIS-related).</td>
+                                <td>Low</td>
+                                <td>Medium</td>
+                                <td>Monitor: Monthly progress conversations; supportive environment; gain insight into workplace expectations.</td>
+                            </tr>
+                            <tr>
+                                <td>Professionals (Networking Events)</td>
+                                <td>External</td>
+                                <td>Provide career guidance, opportunities, and general support.</td>
+                                <td>Medium</td>
+                                <td>High</td>
+                                <td>Manage Closely: Build strong professional relationships; practice elevator pitch/LinkedIn; request feedback on application documents.</td>
+                            </tr>
+                            <tr>
+                                <td>ISC2</td>
+                                <td>Regulatory</td>
+                                <td>Guide and support CC certification preparation (rules, format, resources).</td>
+                                <td>High</td>
+                                <td>Low</td>
+                                <td>Keep Satisfied: Follow rules and procedures; use provided resources; create appropriate study plans.</td>
+                            </tr>
+                            <tr>
+                                <td>Career Counselors</td>
+                                <td>External</td>
+                                <td>Provide professional and personal guidance, resources, and notifications for networking events.</td>
+                                <td>Medium</td>
+                                <td>Medium</td>
+                                <td>Keep Informed: Deep discussions on job hunting; resume/cover feedback; use resources (resume builder, mock interviews); networking advice; upcoming events.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="power-interest-grid">
+                        <h4>Power-Interest Grid Visualization</h4>
+                        <div class="grid-placeholder">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;">
+                                <div style="background:linear-gradient(135deg, #c6f6d5, #9ae6b4);padding:16px;border:1px solid #68d391;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                                    <strong>High Power / Low Interest – Keep Satisfied</strong>
+                                    <ul><li>ISC2</li></ul>
+                                </div>
+                                <div style="background:linear-gradient(135deg, #feb2b2, #fc8181);padding:16px;border:1px solid #f56565;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                                    <strong>High Power / High Interest – Manage Closely</strong>
+                                    <ul>
+                                        <li>Hiring Managers</li>
+                                        <li>Professors</li>
+                                        <li>Professionals (Networking Events)</li>
+                                    </ul>
+                                </div>
+                                <div style="background:linear-gradient(135deg, #faf089, #f6e05e);padding:16px;border:1px solid #ecc94b;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                                    <strong>Low Power / Low Interest – Monitor</strong>
+                                    <ul><li>Clubs (e.g., CARP)</li></ul>
+                                </div>
+                                <div style="background:linear-gradient(135deg, #d6bcfa, #b794f6);padding:16px;border:1px solid #9f7aea;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                                    <strong>Low Power / High Interest – Keep Informed</strong>
+                                    <ul>
+                                        <li>Family</li>
+                                        <li>Friends</li>
+                                        <li>Classmates</li>
+                                        <li>Career Counselors</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6: Deliverables & Definition of Done -->
+            <div class="section" id="section6">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">📦 6. Deliverables & Definition of Done</h2>
+                    <div class="collapse-icon">▼</div>
+                </div>
+                <div class="section-content">
+                    <div class="instructions">
+                        <strong>Instructions:</strong>
+                        For each deliverable, list a clear <em>Definition of Done</em>, core tasks, dependencies, and rough effort estimates.
+                    </div>
+                    
+                    <div class="deliverable-grid">
+                        <div class="deliverable-card">
+                            <h4>A Well-Constructed Resume(s)</h4>
+                            <div class="deliverable-meta"><strong>Type:</strong> Tangible</div>
+                            <ul>
+                                <li><strong>SMART Description:</strong> Create 1-page resumes aligning my experiences with job requirements; key step toward landing interviews; completion by mid-semester.</li>
+                                <li><strong>Definition of Done:</strong> Reviewed by multiple stakeholders; tailored to job requirements; accurately reflects my academic experiences.</li>
+                            </ul>
+                        </div>
+                        <div class="deliverable-card">
+                            <h4>Increase Professional Network</h4>
+                            <div class="deliverable-meta"><strong>Type:</strong> Outcome</div>
+                            <ul>
+                                <li><strong>SMART Description:</strong> Communicate with stakeholders at campus and/or networking events; expand my network, measured by before-and-after comparison; goal: maintain long-term connections; metric will conclude by the end of the semester.</li>
+                                <li><strong>Definition of Done:</strong> Initiated conversations with new stakeholders; work insights gained; added LinkedIn connections; established trusted relationship.</li>
+                            </ul>
+                        </div>
+                        <div class="deliverable-card">
+                            <h4>ISC2 CC Preparation</h4>
+                            <div class="deliverable-meta"><strong>Type:</strong> Intangible</div>
+                            <ul>
+                                <li><strong>SMART Description:</strong> ISC2 CC certification preparation by conduct study plans; time and progress will be documented weekly; increase expertise and knowledge for security focus positions; preparation expected to be completed by mid-to-end of semester.</li>
+                                <li><strong>Definition of Done:</strong> Study plan documented; resources reviewed; professional guidance sought; mock exams completed.</li>
+                            </ul>
+                        </div>
+                        <div class="deliverable-card">
+                            <h4>Applying to Job Positions</h4>
+                            <div class="deliverable-meta"><strong>Type:</strong> Intangible</div>
+                            <ul>
+                                <li><strong>SMART Description:</strong> Analyze job requirements and apply to positions based on qualifications; track applied jobs; final steps toward achieving my mission: landing a CIS position; completion by end of semester.</li>
+                                <li><strong>Definition of Done:</strong> Ensure application documents aligned with requirements; applications submitted; engaged in genuine conversations with hiring managers; mock interviews completed.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 7: Budget Estimation -->
+            <div class="section" id="section7">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">💲 7. Budget Estimation</h2>
+                    <div class="collapse-icon">▼</div>
+                </div>
+                <div class="section-content">
+                    <div class="instructions">
+                        <strong>Instructions:</strong>
+                        Provide a realistic, draft-level cost view. Include tools, optional subscriptions, study materials, travel, and note time as a resource.
+                    </div>
+
+                    <h4>Labor Costs</h4>
+                    <p>The primary labor cost for this project is my own effort in developing deliverables, networking, and preparing application materials. Based on my WBS and duration estimates, I expect to spend approximately <strong>72–96 hours</strong> over the semester. Using a conservative student/entry-level market rate of <strong>$20/hour</strong>, this equates to a labor cost range of <strong>$1,440–$1,920</strong>.</p>
+                    <table class="budget-table">
+                        <thead>
+                            <tr><th>Role</th><th>Hours</th><th>Rate</th><th>Estimated Cost</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Student PM/Analyst (self)</td><td>72–96</td><td>$20/hr</td><td>$1,440 – $1,920</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Equipment & Software</h4>
+                    <table class="budget-table">
+                        <thead>
+                            <tr><th>Item</th><th>Description</th><th>Estimated Cost</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>GitHub Pages / Notion / Google Sheets</td>
+                                <td>Hosting and tracking tools for portfolio and application pipeline</td>
+                                <td>$0</td>
+                            </tr>
+                            <tr>
+                                <td>LinkedIn Learning</td>
+                                <td>Self-study videos for cybersecurity refreshers</td>
+                                <td>$0 (via CSULA access)</td>
+                            </tr>
+                            <tr>
+                                <td>Microsoft Office (optional)</td>
+                                <td>Productivity suite for document authoring (or use Google Docs)</td>
+                                <td>$0–$60</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Materials</h4>
+                    <table class="budget-table">
+                        <thead>
+                            <tr><th>Item</th><th>Description</th><th>Estimated Cost</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Resume Printing</td>
+                                <td>Hard copies for networking events/interviews (as needed)</td>
+                                <td>$10–$20</td>
+                            </tr>
+                            <tr>
+                                <td>ISC2 CC Prep Materials</td>
+                                <td>Optional practice tests and study guides for certification preparation</td>
+                                <td>$0–$60</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Services</h4>
+                    <table class="budget-table">
+                        <thead>
+                            <tr><th>Item</th><th>Description</th><th>Estimated Cost</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Career Center Services</td>
+                                <td>Resume reviews, mock interviews, advising</td>
+                                <td>$0 (included)</td>
+                            </tr>
+                            <tr>
+                                <td>LinkedIn Premium (optional)</td>
+                                <td>Applicant insights, InMail, and networking tools (1 month)</td>
+                                <td>$40</td>
+                            </tr>
+                            <tr>
+                                <td>Networking Events (transport/fees)</td>
+                                <td>Local transit, parking, or entry for on/off-campus events</td>
+                                <td>$20–$40</td>
+                            </tr>
+                            <tr>
+                                <td>Workshops/Meetups (optional)</td>
+                                <td>Professional sessions or student org events (if applicable)</td>
+                                <td>$0–$20</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Contingency & Risks</h4>
+                    <p>Because this project primarily uses free student resources, overall budget risk is low. A <strong>15% contingency reserve</strong> is included to cover unexpected costs (e.g., materials, transportation, or optional services). Based on the estimates above, this contingency amounts to approximately <strong>$150–$250</strong>.</p>
+                    <ul>
+                        <li><strong>Risk 1 – Certification prep costs exceed plan:</strong> Mitigate by relying on free LinkedIn Learning and CSULA materials before purchasing guides.</li>
+                        <li><strong>Risk 2 – Event transportation/fees higher than expected:</strong> Mitigate by prioritizing free on-campus or virtual events.</li>
+                        <li><strong>Risk 3 – Additional printing or supplies needed:</strong> Mitigate by using digital distribution when possible and printing selectively.</li>
+                    </ul>
+                    
+                    <h4>Budget Summary</h4>
+                    <table class="budget-table">
+                        <tbody>
+                            <tr><td><strong>SUBTOTAL DIRECT COSTS</strong></td><td>$1,805.00</td></tr>
+                            <tr><td><strong>Contingency Reserve (15%)</strong></td><td>$270.75</td></tr>
+                            <tr><td><strong>TOTAL PROJECT BUDGET</strong></td><td><strong>$2,075.75</strong></td></tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Budget Breakdown</h4>
+                    <table class="budget-table">
+                        <thead>
+                            <tr><th>Category</th><th>% of Total</th><th>Amount</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Labor</td><td>80.9%</td><td>$1,680.00</td></tr>
+                            <tr><td>Equipment/Software</td><td>1.4%</td><td>$30.00</td></tr>
+                            <tr><td>Materials</td><td>1.7%</td><td>$35.00</td></tr>
+                            <tr><td>Services</td><td>2.9%</td><td>$60.00</td></tr>
+                            <tr><td>Contingency</td><td>13.0%</td><td>$270.75</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="budget-note">Assumptions used for midpoint estimate: 84 hours at $20/hr; Equipment/Software $30; Materials $35; Services $60; Contingency 15% of direct costs.</div>
+                </div>
+            </div>
+
+            <!-- Section 8: Project Methodology -->
+            <div class="section" id="section8">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">🛠️ 8. Project Methodology</h2>
+                    <div class="collapse-icon">▼</div>
+                </div>
+                <div class="section-content">
+                    <div class="instructions">
+                        <strong>Instructions:</strong>
+                        Explain your chosen methodology, why it fits your project, and include a diagram illustrating the process flow.
+                    </div>
+                    <p><strong>Chosen Methodology:</strong> Predictive (Waterfall)</p>
+                    <p>This project follows a <em>Predictive methodology</em> because most deliverables are fixed in scope and follow a traditional sequence of planning, execution, monitoring, and closing. 
+                    Examples include resume drafts, ISC2 CC preparation, and job applications. While some deliverables will go through iterative feedback (such as resume revisions), the majority of tasks are planned in advance with clear outcomes. 
+                    This makes the predictive approach the best overall fit for my project.</p>
+                    
+                    <div class="diagram">
+                        <img src="ProjectPlanDiagram.png" alt="Predictive Methodology Diagram" style="max-width:100%; height:auto; border:1px solid #ccc; border-radius:8px;">
+                        <p class="caption">Figure 1: Predictive Project Plan Diagram (Weeks 2–Final Week)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 9: Project Tools -->
+            <div class="section" id="section9">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">🧰 9. Project Tools</h2>
+                    <div class="collapse-icon">▼</div>
+                </div>
+                <div class="section-content">
+                    <div class="instructions">
+                        <strong>Instructions:</strong>
+                        Explain your tool selection, why it fits the chosen methodology, and include screenshots showing how you set up the project.
+                    </div>
+
+                    <h4>Tool Selection Explanation</h4>
+                    <p>I looked at three tools for my project: <strong>Microsoft Project</strong>, <strong>Trello</strong>, and <strong>Monday.com</strong>.</p>
+                    <p>At first, I thought about using Microsoft Project, but it felt like way too much for what I needed. There are a lot of features, and I knew I'd probably get overwhelmed. I also thought about Trello since I've used it before in other classes. Trello is great for quick boards, but it's really better for Agile projects. Since my project is predictive, I felt it wasn't the right match.</p>
+                    <p>I ended up going with <strong>Monday.com</strong>. Honestly, when I first opened it, I felt overwhelmed too, but once I learned how to use it, I realized it was exactly what I needed. Monday.com let me group tasks by deliverables, set dependencies, and assign timelines. For example, I could clearly show that applying to jobs depends on finishing resumes, which depends on resume prep. It took me a couple of days to set everything up, but now I have a timeline that matches my WBS and methodology diagram (and the class schedule (PMI Process Group)). It helps me stay organized and keeps me from losing track of where I'm at during the semester.</p>
+                    
+                    <h4>Screenshots</h4>
+                    <div class="tool-grid">
+                        <div class="screenshot-card">
+                            <img src="ProjectTool1.png" alt="Monday.com board showing overall semester-long and ISC2 CC preparation">
+                            <p class="caption">Figure 2: Overall semester-long tasks and ISC2 CC preparation with dependencies and timelines.</p>
+                        </div>
+                        <div class="screenshot-card">
+                            <img src="ProjectTool2.png" alt="Monday.com board showing resume preparation process and resume construction">
+                            <p class="caption">Figure 3: Resume preparation and construction tasks with linked dependencies.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Note -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">📝 Additional Charter Components</h2>
+                    <div class="collapse-icon">▼</div>
+                </div>
+                <div class="section-content">
+                    <div class="instructions">
+                        <strong>Note for Future Updates:</strong>
+                        This charter will be expanded throughout the semester as we cover additional project management components including:
+                        <ul>
+                            <li>Project Methodology Selection</li>
+                            <li>Deliverables & Definition of Done</li>
+                            <li>High-Level Timeline & Milestones</li>
+                            <li>Execution Plan Overview</li>
+                            <li>Risk Register</li>
+                            <li>Acceptance Criteria</li>
+                            <li>Project Manager Authority & Approvals</li>
+                        </ul>
+                        Keep this HTML file - you'll be adding to it as the semester progresses!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fab-container">
+        <button class="fab fab-secondary" onclick="toggleAllSections()" title="Collapse/Expand All Sections" id="toggleAllBtn">📁</button>
+        <button class="fab fab-secondary" onclick="toggleTracker()" title="Toggle Progress Tracker">📊</button>
+        <button class="fab fab-primary" onclick="scrollToTop()" id="scrollToTopBtn" style="display:none;">↑</button>
+    </div>
+
+    <script>
+        function toggleAllSections() {
+            const sections = document.querySelectorAll('.section');
+            const toggleAllBtn = document.getElementById('toggleAllBtn');
+            
+            // Check current state - if majority are collapsed, expand all; if majority expanded, collapse all
+            const collapsedSections = document.querySelectorAll('.section.collapsed').length;
+            const totalSections = sections.length;
+            const shouldExpand = collapsedSections > totalSections / 2;
+            
+            sections.forEach((section, index) => {
+                // Add staggered animation delay
+                setTimeout(() => {
+                    if (shouldExpand) {
+                        section.classList.remove('collapsed');
+                    } else {
+                        section.classList.add('collapsed');
+                    }
+                }, index * 50); // 50ms delay between each section
+            });
+            
+            // Update button icon and add animation
+            toggleAllBtn.style.transform = 'rotate(180deg) scale(1.2)';
+            setTimeout(() => {
+                toggleAllBtn.textContent = shouldExpand ? '📂' : '📁';
+                toggleAllBtn.style.transform = '';
+            }, 200);
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                themeIcon.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        function toggleSection(header) {
+            const section = header.parentElement;
+            section.classList.toggle('collapsed');
+            
+            // Add a little celebration effect when expanding
+            if (!section.classList.contains('collapsed')) {
+                header.style.animation = 'pulse 0.6s ease';
+                setTimeout(() => {
+                    header.style.animation = '';
+                }, 600);
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleTracker() {
+            const tracker = document.getElementById('completionTracker');
+            tracker.style.display = tracker.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Progress bar and completion tracking
+        function updateProgress() {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            
+            document.getElementById('progressBar').style.width = scrollPercent + '%';
+            
+            // Update completion tracker
+            const sections = document.querySelectorAll('.section, .student-info');
+            const trackerItems = document.querySelectorAll('.tracker-item');
+            
+            sections.forEach((section, index) => {
+                const rect = section.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight / 2 && rect.bottom > window.innerHeight / 2;
+                
+                if (trackerItems[index]) {
+                    trackerItems[index].classList.toggle('active', isVisible);
+                }
+            });
+        }
+
+        // Show/hide scroll to top button and update progress
+        window.onscroll = function() {
+            const scrollToTopBtn = document.getElementById("scrollToTopBtn");
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                scrollToTopBtn.style.display = "flex";
+            } else {
+                scrollToTopBtn.style.display = "none";
+            }
+            
+            updateProgress();
+        };
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-item').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    // Expand the section if it's collapsed
+                    targetElement.classList.remove('collapsed');
+                    
+                    // Add a highlight effect
+                    targetElement.style.boxShadow = '0 0 0 4px rgba(102, 126, 234, 0.3)';
+                    setTimeout(() => {
+                        targetElement.style.boxShadow = '';
+                    }, 2000);
+                    
+                    // Scroll to the target
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add intersection observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Initialize with all sections expanded and add animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeIcon.textContent = '☀️';
+            }
+            
+            // Set up initial fade-in animations
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                section.style.transitionDelay = `${index * 0.1}s`;
+                observer.observe(section);
+            });
+
+            // Show completion tracker after a delay
+            setTimeout(() => {
+                document.getElementById('completionTracker').style.display = 'block';
+            }, 2000);
+
+            // Add subtle animation to info items
+            const infoItems = document.querySelectorAll('.info-item');
+            infoItems.forEach((item, index) => {
+                item.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+    </script>
+</body>
+</html>
+                                
